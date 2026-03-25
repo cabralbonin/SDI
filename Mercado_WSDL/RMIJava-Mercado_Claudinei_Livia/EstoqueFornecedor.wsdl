@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="EstoqueFornecedor"
+    targetNamespace="http://estoque.fornecedor.com/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://estoque.fornecedor.com/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- Tipos de dados -->
+    <types>
+        <xsd:schema targetNamespace="http://estoque.fornecedor.com/">
+            
+            <!-- Requisição para comprar produtos -->
+            <xsd:element name="comprarProdutosRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="produtos" type="xsd:string" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            
+            <!-- Resposta da compra -->
+            <xsd:element name="comprarProdutosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="valorTotal" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            
+            <!-- Requisição para pagar produtos -->
+            <xsd:element name="pagarProdutosRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="valor" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            
+            <!-- Resposta do pagamento -->
+            <xsd:element name="pagarProdutosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="confirmacao" type="xsd:boolean"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            
+        </xsd:schema>
+    </types>
+    
+    <!-- Mensagens -->
+    <message name="comprarProdutosInput">
+        <part name="parameters" element="tns:comprarProdutosRequest"/>
+    </message>
+    <message name="comprarProdutosOutput">
+        <part name="parameters" element="tns:comprarProdutosResponse"/>
+    </message>
+    <message name="pagarProdutosInput">
+        <part name="parameters" element="tns:pagarProdutosRequest"/>
+    </message>
+    <message name="pagarProdutosOutput">
+        <part name="parameters" element="tns:pagarProdutosResponse"/>
+    </message>
+    
+    <!-- Portas (operações) -->
+    <portType name="FornecedorPortType">
+        <operation name="comprarProdutos">
+            <input message="tns:comprarProdutosInput"/>
+            <output message="tns:comprarProdutosOutput"/>
+        </operation>
+        <operation name="pagarProdutos">
+            <input message="tns:pagarProdutosInput"/>
+            <output message="tns:pagarProdutosOutput"/>
+        </operation>
+    </portType>
+    
+    <!-- Binding (SOAP) -->
+    <binding name="FornecedorSoapBinding" type="tns:FornecedorPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="comprarProdutos">
+            <soap:operation soapAction="http://estoque.fornecedor.com/comprarProdutos"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+        <operation name="pagarProdutos">
+            <soap:operation soapAction="http://estoque.fornecedor.com/pagarProdutos"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+    
+    <!-- Serviço -->
+    <service name="FornecedorService">
+        <port name="FornecedorPort" binding="tns:FornecedorSoapBinding">
+            <soap:address location="http://localhost:8080/fornecedor"/>
+        </port>
+    </service>
+    
+</definitions>
